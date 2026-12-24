@@ -3,7 +3,6 @@ using RoR2;
 using RoR2.Projectile;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEngine;
 
@@ -18,7 +17,7 @@ namespace EntityStates.MoffeinAncientWispSkills
 
 			if (AncientWisp.AncientWispPlugin.AccurateEnemiesLoaded && AncientWisp.AncientWispPlugin.AccurateEnemiesCompat)
             {
-				aimRay = AccurateEnemiesAimray(aimRay);
+				aimRay = AncientWisp.Helpers.AccurateEnemiesHelper.PredictAimRay(aimRay, base.characterBody, base.GetTeam());
             }
 
 			string text = "MuzzleRight";
@@ -94,17 +93,5 @@ namespace EntityStates.MoffeinAncientWispSkills
 		private float durationBetweenShots;
 		public int bulletCountCurrent = 1;
 		public int bulletsToFire = 0;
-
-		[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
-		private Ray AccurateEnemiesAimray(Ray aimRay)
-        {
-			if (base.characterBody && !base.characterBody.isPlayerControlled && (AccurateEnemies.AccurateEnemiesPlugin.alwaysAllowBosses || !AccurateEnemies.AccurateEnemiesPlugin.eliteOnly || base.characterBody.isElite))
-			{
-				HurtBox targetHurtbox = AccurateEnemies.Util.GetMasterAITargetHurtbox(base.characterBody.master);
-				Ray newAimRay = AccurateEnemies.Util.PredictAimrayPS(aimRay, base.GetTeam(), AccurateEnemies.AccurateEnemiesPlugin.basePredictionAngle, FireBarrage.projectilePrefab, targetHurtbox);
-				return newAimRay;
-			}
-			return aimRay;
-        }
 	}
 }
